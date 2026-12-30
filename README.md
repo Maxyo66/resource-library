@@ -11,6 +11,10 @@ Max's bookmarks as one searchable page. Everything is in `index.html`. There is 
 
 The same check runs on every pull request.
 
+## Dead links
+
+Every Monday GitHub opens every link. If any are dead, the run fails and GitHub emails the owner. The run's page lists them. Run it any time from the Actions tab (“Find dead links”) or with `node links.mjs`. Links to X can't be checked this way, because X answers normally even for deleted posts.
+
 ## See the site locally
 
 Run `python3 -m http.server` in this folder and open http://localhost:8000.

@@ -1,0 +1,17 @@
+name: Find dead links
+on:
+  schedule:
+    - cron: '0 12 * * 1' # Mondays, 12:00 UTC
+  workflow_dispatch:
+  pull_request:
+    paths: [links.mjs, .github/workflows/links.yml]
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      # On a pull request it only reports. On Mondays a dead link fails the run, so GitHub sends an email.
+      - run: node links.mjs ${{ github.event_name == 'pull_request' && '--report' || '' }}
