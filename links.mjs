@@ -1,6 +1,7 @@
 // Opens every link on the hub and lists the dead ones. Run: node links.mjs
 // Dead means the site said "not found" (404 or 410) or its address no longer exists, twice in a row.
 // Sites that block automated visits are listed as "couldn't tell", not dead.
+// A dead link whose card already says "This link stopped working" is listed, but doesn't fail the run.
 // X answers normally even for deleted posts, so those links can't be judged here.
 import {readFileSync} from 'node:fs';
 
@@ -39,4 +40,4 @@ if(process.env.GITHUB_ACTIONS){
  console.log(`::notice title=Link check::${results.length-dead.length-unclear.length} work, ${dead.length} dead, ${unclear.length} couldn't tell`);
  say('Dead links',list(dead));say('Marked unconfirmed',list(noted));
 }
-if(dead.length&&!process.argv.includes('--report'))process.exit(1);
+if(dead.some(link=>!/stopped working/.test(link.link_note||''))&&!process.argv.includes('--report'))process.exit(1);
