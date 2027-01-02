@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompts and tips | Resource Library</title><meta name="description" content="11 prompts for building games with AI and 10 tips for managing AI agents."><style>
+:root{--bg:#101118;--panel:#1a1c28;--line:#35374b;--fg:#f1f0f7;--muted:#b1b0c3;--accent:#c7b6ff;--soft:#30283f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 'Segoe UI',system-ui,sans-serif}main{max-width:820px;margin:auto;padding:32px 20px 64px}a{color:var(--accent)}h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:24px 0 12px}h2{font-size:28px;margin:48px 0 16px;scroll-margin-top:16px}h3{font-size:20px;margin:0}ol{margin:0;padding-left:28px}li::marker{color:var(--accent);font-weight:600}.prompts>li{margin:0 0 32px;padding-left:6px}.prompts p{margin:4px 0;color:var(--muted)}.prompts .tools{font-size:14px}blockquote{margin:12px 0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}button{font:inherit;font-size:14px;padding:8px 14px;background:var(--soft);color:var(--fg);border:1px solid var(--line);border-radius:9px;cursor:pointer}button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.tips li{margin:0 0 10px;padding-left:6px}.note{color:var(--muted)}
+</style><main><a href="./">Back to the Resource Library</a><h1>Prompts and tips</h1><p class="note">Two lists Max saved, in their authors’ words. Jump to the <a href="#game-prompts">game prompts</a> or the <a href="#agent-tips">agent tips</a>.</p>
+<h2 id="game-prompts">11 prompts for AI-built games</h2><ol class="prompts">
+<li><h3>One agent, a full studio</h3><p class="tools">MCP</p><p>Stop generating assets by hand and dragging them into your project.</p><blockquote>Connect to Tripo for 3D models, ElevenLabs for audio and Blender for cleanup. Split characters, environments, props and audio across specialist subagents while one main agent handles integration.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Procedural modeling</h3><p class="tools">Blender Python API, SDFs, Geometry Nodes</p><p>For when your world looks like gray boxes.</p><blockquote>Generate the environment in Blender with Python scripts. Use signed distance fields for organic shapes and Geometry Nodes for buildings, rocks and vegetation. Keep every parameter exposed so we can iterate.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Retopology and baking</h3><p class="tools">Decimate, QuadriFlow, normal maps</p><p>AI models are absurdly heavy. I cut one knight from 267K triangles to 67K.</p><blockquote>Retopologize every generated model to a fixed triangle budget, preserve the silhouette and bake the high-poly detail into normal and ambient occlusion maps.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>PBR materials</h3><p>For when metal, stone and skin all look like plastic.</p><blockquote>Use PBR materials with proper albedo, roughness, metallic and normal maps. Add edge wear, dirt and roughness variation so no surface looks perfectly clean.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Rigging and IK</h3><p class="tools">Rigify, Control Rig, Unity Animation Rigging</p><p>For characters that slide around like they&#x27;re on ice.</p><blockquote>Rig every character with realistic joint limits. Use inverse kinematics to lock planted feet to the ground, adapt them to slopes and stairs, and drive tails, capes and hair with spring bones.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Lighting and post-processing</h3><p class="tools">Lumen, WebGPU, TSL, WGSL, HLSL</p><p>This is half of what makes a game look expensive.</p><blockquote>Add global illumination, ambient occlusion, contact shadows, volumetric fog, ACES tone mapping, subtle bloom and color grading. In the browser, use WebGPU with custom shaders.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Real physics and destruction</h3><p class="tools">Rapier, Jolt, Chaos</p><p>For explosions that only leave a texture on the wall.</p><blockquote>Use a proper physics engine. Build structures from separate pieces with support rules, so removing the base brings everything above it down. Recalculate navigation after destruction.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Performance</h3><p class="tools">instancing, LODs, culling, Nanite</p><p>For games that look great in screenshots and run at 12 FPS.</p><blockquote>Use GPU instancing for repeated objects, LODs for distant meshes and frustum and occlusion culling. Profile every scene and hold a stable 60 FPS.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Spatial audio</h3><p class="tools">Web Audio, FMOD, Wwise, ffmpeg</p><p>Half of the immersion is sound.</p><blockquote>Generate several variations of each sound effect, trim and normalize them with ffmpeg, and add 3D positional audio, reverb zones and occlusion behind walls.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Compression and delivery</h3><p class="tools">glTF, meshoptimizer, Draco, KTX2</p><p>My HARROW project folder was 3.44 GB. The final browser game fit in 119 MB.</p><blockquote>Export assets as glTF, compress meshes with meshoptimizer or Draco, convert textures to KTX2 and stream heavy assets only when needed.</blockquote><button type="button">Copy prompt</button></li>
+<li><h3>Automated playtesting</h3><p class="tools">NavMesh, behavior trees, Playwright</p><p>My code compiled perfectly while a road tile was covering half the stairs.</p><blockquote>Build a navigation mesh and write a bot that plays from start to finish. Capture screenshots, log every spot where it gets stuck, fix the cause and run it again. Commit each working version to Git.</blockquote><button type="button">Copy prompt</button></li>
+</ol><h2 id="agent-tips">10 tips for managing AI agents</h2><ol class="tips">
+<li>Assign every agent a specific identity and responsibility</li>
+<li>Route tasks based on agent specialization</li>
+<li>Delegate research instead of manually gathering context</li>
+<li>Reserve max mode for complex reasoning</li>
+<li>Deploy swarms only for parallelizable workloads</li>
+<li>Request progress reports during execution</li>
+<li>Run performance reviews to improve agent behavior</li>
+<li>Give precise instructions instead of aggressive prompts</li>
+<li>Correct specific failures or replace underperforming agents</li>
+<li>Automate playtesting and quality assurance</li>
+</ol></main><script>
+for(const button of document.querySelectorAll('.prompts button'))button.onclick=async()=>{
+ const quote=button.previousElementSibling;
+ try{await navigator.clipboard.writeText(quote.textContent);button.textContent='Copied'}
+ catch{getSelection().selectAllChildren(quote);button.textContent='Selected, now copy it'}
+ setTimeout(()=>button.textContent='Copy prompt',2000);
+};
+</script></html>
